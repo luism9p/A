@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo de Análisis del Negocio - Sistema de Gestión de Incidencias</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: #fafafa;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+        }
+        .swimlane {
+            display: flex;
+            width: 100%;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .actor-column {
+            width: 200px;
+            background: #e8f4f8;
+            padding: 10px;
+            border-right: 2px solid #333;
+            min-height: 600px;
+        }
+        .actor-title {
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            background: #d1ecf1;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .process-column {
+            flex: 1;
+            padding: 10px;
+            position: relative;
+        }
+        .process-box {
+            background: white;
+            border: 2px solid #333;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 5px;
+            text-align: center;
+            position: relative;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .start-end {
+            background: #d4edda;
+            border-color: #28a745;
+            border-radius: 50px;
+        }
+        .decision {
+            background: #fff3cd;
+            border-color: #ffc107;
+            transform: rotate(45deg);
+            width: 120px;
+            height: 120px;
+            margin: 20px auto;
+        }
+        .decision-text {
+            transform: rotate(-45deg);
+            font-size: 12px;
+        }
+        .system-process {
+            background: #cce5ff;
+            border-color: #007bff;
+        }
+        .arrow {
+            position: absolute;
+            font-size: 20px;
+            color: #333;
+        }
+        .vertical-line {
+            position: absolute;
+            left: 200px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #333;
+        }
+        .flow-step {
+            margin: 15px 0;
+            position: relative;
+        }
+        .cross-boundary {
+            border: 3px solid #ff6b6b;
+            background: #ffe6e6;
+        }
+        .legend {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            border: 2px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Modelo de Análisis del Negocio</h1>
+        <h2>Sistema de Gestión de Incidencias Técnicas</h2>
+        
+        <div class="diagram">
+            <div class="swimlane">
+                <div class="actor-column">
+                    <div class="actor-title">Usuario</div>
+                </div>
+                <div class="actor-column">
+                    <div class="actor-title">Sistema</div>
+                </div>
+                <div class="actor-column">
+                    <div class="actor-title">Técnico</div>
+                </div>
+                <div class="actor-column">
+                    <div class="actor-title">Supervisor</div>
+                </div>
+            </div>
+            
+            <div class="process-column">
+                <!-- Inicio -->
+                <div class="flow-step">
+                    <div class="process-box start-end" style="margin-left: 20px;">
+                        Problema en equipo
+                    </div>
+                </div>
+                
+                <!-- Usuario reporta incidencia -->
+                <div class="flow-step">
+                    <div class="process-box" style="margin-left: 20px;">
+                        Reporta incidencia
+                    </div>
+                    <div class="arrow" style="left: 180px; top: 80px;">→</div>
+                </div>
+                
+                <!-- Sistema registra -->
+                <div class="flow-step">
+                    <div class="process-box system-process" style="margin-left: 220px;">
+                        Registra incidencia con timestamp
+                    </div>
+                    <div class="arrow" style="left: 380px; top: 120px;">↓</div>
+                </div>
+                
+                <!-- Sistema evalúa prioridad -->
+                <div class="flow-step">
+                    <div class="process-box system-process" style="margin-left: 220px;">
+                        Evalúa criticidad y prioridad
+                    </div>
+                    <div class="arrow" style="left: 380px; top: 160px;">↓</div>
+                </div>
+                
+                <!-- Sistema asigna técnico -->
+                <div class="flow-step">
+                    <div class="process-box system-process" style="margin-left: 220px;">
+                        Consulta disponibilidad y carga de técnicos
+                    </div>
+                    <div class="arrow" style="left: 380px; top: 200px;">↓</div>
+                </div>
+                
+                <!-- Asignación -->
+                <div class="flow-step">
+                    <div class="process-box cross-boundary" style="margin-left: 220px;">
+                        Asigna técnico disponible
+                    </div>
+                    <div class="arrow" style="left: 460px; top: 240px;">→</div>
+                </div>
+                
+                <!-- Técnico recibe -->
+                <div class="flow-step">
+                    <div class="process-box" style="margin-left: 620px;">
+                        Recibe notificación de asignación
+                    </div>
+                    <div class="arrow" style="left: 680px; top: 280px;">↓</div>
+                </div>
+                
+                <!-- Técnico atiende -->
+                <div class="flow-step">
+                    <div class="process-box" style="margin-left: 620px;">
+                        Atiende incidencia
+                    </div>
+                    <div class="arrow" style="left: 680px; top: 320px;">↓</div>
+                </div>
+                
+                <!-- Decisión: ¿Se resuelve? -->
+                <div class="flow-step">
+                    <div class="decision" style="margin-left: 640px;">
+                        <div class="decision-text">¿Se resuelve?</div>
+                    </div>
+                </div>
+                
+                <!-- Si se resuelve -->
+                <div class="flow-step">
+                    <div class="process-box" style="margin-left: 620px;">
+                        Actualiza estado a "Resuelto"
+                    </div>
+                    <div class="arrow" style="left: 460px; top: 400px;">←</div>
+                </div>
+                
+                <!-- Sistema notifica -->
+                <div class="flow-step">
+                    <div class="process-box system-process" style="margin-left: 220px;">
+                        Notifica resolución al usuario
+                    </div>
+                    <div class="arrow" style="left: 180px; top: 440px;">←</div>
+                </div>
+                
+                <!-- Usuario confirma -->
+                <div class="flow-step">
+                    <div class="process-box" style="margin-left: 20px;">
+                        Confirma resolución
+                    </div>
+                    <div class="arrow" style="left: 180px; top: 480px;">→</div>
+                </div>
+                
+                <!-- Sistema cierra -->
+                <div class="flow-step">
+                    <div class="process-box system-process" style="margin-left: 220px;">
+                        Cierra incidencia y genera historial
+                    </div>
+                    <div class="arrow" style="left: 460px; top: 520px;">→</div>
+                </div>
+                
+                <!-- Supervisor analiza -->
+                <div class="flow-step">
+                    <div class="process-box" style="margin-left: 820px;">
+                        Analiza métricas y patrones
+                    </div>
+                    <div class="arrow" style="left: 880px; top: 560px;">↓</div>
+                </div>
+                
+                <!-- Decisión estratégica -->
+                <div class="flow-step">
+                    <div class="process-box cross-boundary" style="margin-left: 820px;">
+                        Decide: ¿Reparar o reemplazar equipo?
+                    </div>
+                </div>
+                
+                <!-- Fin -->
+                <div class="flow-step">
+                    <div class="process-box start-end" style="margin-left: 420px;">
+                        Fin del proceso
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <h3>Leyenda</h3>
+            <div class="legend-item">
+                <div class="legend-box" style="background: #d4edda; border-color: #28a745;"></div>
+                <span>Inicio/Fin del proceso</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box" style="background: white;"></div>
+                <span>Actividad manual del usuario</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box" style="background: #cce5ff; border-color: #007bff;"></div>
+                <span>Proceso automatizado del sistema</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box" style="background: #fff3cd; border-color: #ffc107;"></div>
+                <span>Punto de decisión</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box" style="background: #ffe6e6; border: 3px solid #ff6b6b;"></div>
+                <span>Proceso que cruza límites organizacionales</span>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: #e8f4f8; border-radius: 8px;">
+            <h3>Objetivos del Negocio Cubiertos:</h3>
+            <ol>
+                <li><strong>Atención oportuna:</strong> Sistema registra con timestamp y evalúa prioridad automáticamente</li>
+                <li><strong>Asignación optimizada:</strong> Consulta disponibilidad y carga de trabajo antes de asignar</li>
+                <li><strong>Continuidad operativa:</strong> Proceso estructurado para resolver incidencias rápidamente</li>
+                <li><strong>Decisiones estratégicas:</strong> Análisis de patrones históricos para decisiones de reparación/reemplazo</li>
+            </ol>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; background: #f0f8f0; border-left: 4px solid #28a745;">
+            <p><strong>Nota:</strong> Este diagrama está optimizado para Draw.io. Puedes copiarlo como referencia y recrearlo usando las formas básicas: rectángulos para procesos, elipses para inicio/fin, y rombos para decisiones. Los colores y estilos pueden ajustarse según tus preferencias.</p>
+        </div>
+    </div>
+</body>
+</html>
